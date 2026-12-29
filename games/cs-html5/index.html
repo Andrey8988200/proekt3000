@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Strike Yard — шутер в браузере</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
+      font-family: Arial, Helvetica, sans-serif; color: #fff; user-select: none; }
+    #game canvas { display: block; }
+    .hud { position: fixed; pointer-events: none; font-weight: bold; text-shadow: 0 1px 3px #000; }
+    #hp { left: 24px; bottom: 18px; font-size: 32px; }
+    #ammo { right: 24px; bottom: 18px; font-size: 32px; text-align: right; }
+    #top { left: 50%; top: 12px; transform: translateX(-50%); text-align: center; font-size: 18px; }
+    #timer { font-size: 26px; }
+    #kills { font-size: 15px; opacity: .9; }
+    #respawn { left: 50%; top: 58%; transform: translateX(-50%); font-size: 18px; }
+    #cross { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #fff; border-radius: 50%;
+      box-shadow: 0 -8px 0 -1px #fff, 0 8px 0 -1px #fff, -8px 0 0 -1px #fff, 8px 0 0 -1px #fff; }
+    #hit { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 26px; color: #ff4d4d;
+      opacity: 0; transition: opacity .1s; }
+    #dmg { inset: 0; background: radial-gradient(transparent 55%, rgba(200,0,0,.9)); opacity: 0; transition: opacity .1s; }
+    #feed { right: 16px; top: 14px; text-align: right; font-size: 14px; }
+    #feed div { margin-bottom: 4px; }
+    #menu { position: fixed; inset: 0; background: rgba(8,12,16,.82); display: flex; align-items: center;
+      justify-content: center; z-index: 10; }
+    #menu-box { max-width: 620px; text-align: center; padding: 30px; }
+    #menu-title { font-size: 44px; margin: 0 0 16px; letter-spacing: 1px; }
+    #menu-text { font-size: 16px; line-height: 1.6; opacity: .9; margin-bottom: 26px; }
+    #menu-btn { font-size: 20px; padding: 14px 42px; border: 0; border-radius: 6px; background: #e8dcc4;
+      color: #111; cursor: pointer; font-weight: bold; }
+    #menu-btn:hover { background: #fff; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="dmg" class="hud"></div>
+  <div id="cross" class="hud"></div>
+  <div id="hit" class="hud">✕</div>
+  <div id="hp" class="hud">HP 100</div>
+  <div id="ammo" class="hud">30 / 30</div>
+  <div id="top" class="hud">
+    <div id="timer">5:00</div>
+    <div id="kills">Фраги: 0   Смерти: 0</div>
+  </div>
+  <div id="respawn" class="hud"></div>
+  <div id="feed" class="hud"></div>
+
+  <div id="menu">
+    <div id="menu-box">
+      <h1 id="menu-title">Strike Yard</h1>
+      <div id="menu-text"></div>
+      <button id="menu-btn">Играть</button>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
